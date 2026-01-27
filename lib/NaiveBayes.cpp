@@ -7,7 +7,7 @@ void NaiveBayes::Train(std::vector<std::string> data,
 
 	auto targetMarkIt = target.begin();
 
-	for (std::string sentence : data) {
+	for (const std::string& sentence : data) {
 
 		auto words = StringUtils::splitStringByDelimiters(sentence);
 
@@ -32,7 +32,7 @@ void NaiveBayes::Train(std::vector<std::string> data,
 
 void NaiveBayes::Predict(std::vector<std::string> data) {
 
-	for (std::string sentence : data) {
+	for (const std::string& sentence : data) {
 		for (auto &clsF : _classesFeatures) {
 			auto words = StringUtils::splitStringByDelimiters(sentence);
 
