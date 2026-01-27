@@ -3,9 +3,12 @@ import build._bayes_core as bc
 
 
 class PandasNaiveBayes:
-    def __init__(self):
-        self.model = bc.NaiveBayes()
-    
+    def __init__(self,delimiters = None):
+        if delimiters:
+            self.model = bc.NaiveBayes(delimiters)
+        else:
+            self.model = bc.NaiveBayes()
+
     def fit(self, X, y):
 
         if isinstance(X, pd.DataFrame):
