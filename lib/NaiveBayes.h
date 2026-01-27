@@ -13,15 +13,14 @@
 
 #include <iostream>
 
+
 class NaiveBayes {
   private:
     std::unordered_map<std::string, std::unordered_map<std::string, size_t>>
         _classesFeatures;
     std::unordered_set<std::string> _uniqWords;
     std::unordered_map<std::string, size_t> _classesAmount;
-
     std::unordered_map<std::string, size_t> _classTotalWords;
-
     int _lenOfLearnData = 0;
 
   public:
@@ -32,3 +31,4 @@ class NaiveBayes {
 
     void Predict(std::vector<std::string> data);
 };
+
