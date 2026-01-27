@@ -1,0 +1,4 @@
+BasedOnStyle: LLVM # Or Google, Chromium, Mozilla, WebKit, Microsoft, GNU
+UseTab: Always
+IndentWidth: 4
+TabWidth: 4
