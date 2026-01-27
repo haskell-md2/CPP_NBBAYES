@@ -1,66 +1,59 @@
 #include "NaiveBayes.h"
 
-#define TEST_MARK "Not spam"
-
 NaiveBayes::NaiveBayes(/* args */) {}
 
 void NaiveBayes::Train(std::vector<std::string> data,
-                       std::vector<std::string> target) {
+					   std::vector<std::string> target) {
 
-    auto targetMarkIt = target.begin();
+	auto targetMarkIt = target.begin();
 
-    for (std::string sentence : data) {
+	for (std::string sentence : data) {
 
-        auto words = StringUtils::splitStringByDelimiters(sentence);
-        for (auto word : words) {
+		auto words = StringUtils::splitStringByDelimiters(sentence);
+		for (auto word : words) {
 
-            if (_uniqWords.find(word) == _uniqWords.end()) {
+			if (_uniqWords.find(word) == _uniqWords.end()) {
 
-                _uniqWords.insert(word);
-            }
+				_uniqWords.insert(word);
+			}
 
-            _classesFeatures[*targetMarkIt][word]++;
-        }
+			_classesFeatures[*targetMarkIt][word]++;
+		}
 
-        _classesAmount[*targetMarkIt]++;
+		_classesAmount[*targetMarkIt]++;
 
-        _lenOfLearnData++;
-        targetMarkIt = std::next(targetMarkIt);
-    }
+		_lenOfLearnData++;
+		targetMarkIt = std::next(targetMarkIt);
+	}
 }
 
 void NaiveBayes::Predict(std::vector<std::string> data) {
 
-    // std::vector<float> probabilities;
+	for (std::string sentence : data) {
+		for (auto &clsF : _classesFeatures) {
+			auto words = StringUtils::splitStringByDelimiters(sentence);
+			size_t N_c = 0;
+			for (const auto &pair : _classesFeatures[clsF.first]) {
+				N_c += pair.second;
+			}
+			size_t totalAmounts = N_c + _uniqWords.size();
 
-    for (std::string sentence : data) {
+			std::vector<int> frequency;
 
-        auto words = StringUtils::splitStringByDelimiters(sentence);
-        size_t N_c = 0;
-        for (const auto &pair : _classesFeatures[TEST_MARK]) {
-            N_c += pair.second;
-        }
-        size_t totalAmounts = N_c + _uniqWords.size();
+			for (auto word : words) {
+				size_t freq = 1 + _classesFeatures[clsF.first][word];
+				frequency.push_back(freq);
+			}
 
-        std::vector<int> frequency;
+			double res =
+				(float)_classesAmount[clsF.first] / (float)_lenOfLearnData;
+			for (auto f : frequency) {
+				res *= (float)f / ((float)totalAmounts);
+			}
 
-        for (auto word : words) {
-            std::cout << word << std::endl;
-            size_t freq = 1 + _classesFeatures[TEST_MARK][word];
-            frequency.push_back(freq);
-        }
-
-        std::cout << totalAmounts << std::endl;
-
-        double res = (float)_classesAmount[TEST_MARK] / (float)_lenOfLearnData;
-        for (auto f : frequency) {
-
-            std::cout << res << std::endl;
-            res *= (float)f / ((float)totalAmounts);
-        }
-
-        std::cout << res << std::endl;
-    }
+      std::cout << res << " " << clsF.first << std::endl;
+		}
+	}
 }
 
 NaiveBayes::~NaiveBayes() {}
