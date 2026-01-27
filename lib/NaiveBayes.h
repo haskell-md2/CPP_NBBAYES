@@ -9,6 +9,8 @@
 #include <unordered_set>
 #include <vector>
 
+#include <math.h>
+
 #include <iostream>
 
 class NaiveBayes {
@@ -17,6 +19,8 @@ class NaiveBayes {
         _classesFeatures;
     std::unordered_set<std::string> _uniqWords;
     std::unordered_map<std::string, size_t> _classesAmount;
+
+    std::unordered_map<std::string, size_t> _classTotalWords;
 
     int _lenOfLearnData = 0;
 

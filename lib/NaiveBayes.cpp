@@ -10,6 +10,9 @@ void NaiveBayes::Train(std::vector<std::string> data,
 	for (std::string sentence : data) {
 
 		auto words = StringUtils::splitStringByDelimiters(sentence);
+
+    _classTotalWords[*targetMarkIt] += words.size();
+
 		for (auto word : words) {
 
 			if (_uniqWords.find(word) == _uniqWords.end()) {
@@ -32,11 +35,8 @@ void NaiveBayes::Predict(std::vector<std::string> data) {
 	for (std::string sentence : data) {
 		for (auto &clsF : _classesFeatures) {
 			auto words = StringUtils::splitStringByDelimiters(sentence);
-			size_t N_c = 0;
-			for (const auto &pair : _classesFeatures[clsF.first]) {
-				N_c += pair.second;
-			}
-			size_t totalAmounts = N_c + _uniqWords.size();
+
+			size_t totalAmounts = _classTotalWords[clsF.first] + _uniqWords.size();
 
 			std::vector<int> frequency;
 
