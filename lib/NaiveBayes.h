@@ -6,6 +6,7 @@
 #include <string>
 #include <string_view>
 #include <unordered_map>
+#include <map>
 #include <unordered_set>
 #include <vector>
 
@@ -29,6 +30,6 @@ class NaiveBayes {
 
     void Train(std::vector<std::string> data, std::vector<std::string> target);
 
-    void Predict(std::vector<std::string> data);
+    std::vector<std::map<std::string, double>> PredictProba(const std::vector<std::string>& data);
 };
 

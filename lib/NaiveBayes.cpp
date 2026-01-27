@@ -4,7 +4,7 @@ NaiveBayes::NaiveBayes(/* args */) {}
 
 void NaiveBayes::Train(std::vector<std::string> data,
 					   std::vector<std::string> target) {
-
+    
 	auto targetMarkIt = target.begin();
 
 	for (const std::string& sentence : data) {
@@ -30,29 +30,36 @@ void NaiveBayes::Train(std::vector<std::string> data,
 	}
 }
 
-void NaiveBayes::Predict(std::vector<std::string> data) {
-
-	for (const std::string& sentence : data) {
-		for (auto &clsF : _classesFeatures) {
-			auto words = StringUtils::splitStringByDelimiters(sentence);
-
-			size_t totalAmounts = _classTotalWords[clsF.first] + _uniqWords.size();
-
-			std::vector<int> frequency;
-
-			for (auto word : words) {
-				size_t freq = 1 + _classesFeatures[clsF.first][word];
-				frequency.push_back(freq);
-			}
-
-      double logRes = std::log((double)_classesAmount[clsF.first] / (double)_lenOfLearnData);
-      for (auto f : frequency) {
-          logRes += std::log((double)f / (double)totalAmounts);
-      }
-
-      std::cout << logRes << " " << clsF.first << std::endl;
-		}
-	}
+std::vector<std::map<std::string, double>> NaiveBayes::PredictProba(
+    const std::vector<std::string>& data) {
+    
+    std::vector<std::map<std::string, double>> results;
+    results.reserve(data.size());
+    
+    for (const std::string& sentence : data) {
+        std::map<std::string, double> classProbs;
+        
+        for (const auto& [className, features] : _classesFeatures) {
+            auto words = StringUtils::splitStringByDelimiters(sentence);
+            size_t totalAmounts = _classTotalWords[className] + _uniqWords.size();
+            
+            double logProb = std::log((double)_classesAmount[className] / (double)_lenOfLearnData);
+            
+            for (const auto& word : words) {
+                size_t wordCount = 0;
+                auto it = features.find(word);
+                if (it != features.end()) {
+                    wordCount = it->second;
+                }
+                logProb += std::log((wordCount + 1.0) / totalAmounts);
+            }
+            
+            classProbs[className] = logProb;
+        }
+        
+        results.push_back(classProbs);
+    }
+    
+    return results;
 }
-
 NaiveBayes::~NaiveBayes() {}
