@@ -22,9 +22,6 @@ class NaiveBayes {
     std::unordered_set<std::string> _uniqWords;
     std::unordered_map<std::string, size_t> _classesAmount;
     std::unordered_map<std::string, size_t> _classTotalWords;
-    std::unordered_map<std::string, double> _classPriors;
-    std::unordered_map<std::string, double> _logSmoothing;
-    std::unordered_map<std::string, std::unordered_map<std::string, double>> _logWordProbs;
     int _lenOfLearnData = 0;
 
   public:
@@ -33,6 +30,6 @@ class NaiveBayes {
 
     void Train(std::vector<std::string> data, std::vector<std::string> target);
 
-    std::vector<std::unordered_map<std::string, double>> PredictProba(const std::vector<std::string>& data);
+    std::vector<std::map<std::string, double>> PredictProba(const std::vector<std::string>& data);
 };
 
