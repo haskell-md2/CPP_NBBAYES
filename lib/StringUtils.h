@@ -9,7 +9,7 @@ class StringUtils {
 
   public:
     static std::vector<std::string>
-    splitStringByDelimiters(std::string &inputString,
+    splitStringByDelimiters(const std::string &inputString,
                             std::string delimiters = "!?,;.| ") {
 
         std::vector<std::string> result;
