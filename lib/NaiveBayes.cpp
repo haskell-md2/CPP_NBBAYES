@@ -45,13 +45,12 @@ void NaiveBayes::Predict(std::vector<std::string> data) {
 				frequency.push_back(freq);
 			}
 
-			double res =
-				(float)_classesAmount[clsF.first] / (float)_lenOfLearnData;
-			for (auto f : frequency) {
-				res *= (float)f / ((float)totalAmounts);
-			}
+      double logRes = std::log((double)_classesAmount[clsF.first] / (double)_lenOfLearnData);
+      for (auto f : frequency) {
+          logRes += std::log((double)f / (double)totalAmounts);
+      }
 
-      std::cout << res << " " << clsF.first << std::endl;
+      std::cout << logRes << " " << clsF.first << std::endl;
 		}
 	}
 }
